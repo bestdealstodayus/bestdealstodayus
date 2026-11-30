@@ -1,42 +1,456 @@
-build-image version: cdb71eab71173d28b26d5f9d68e802b5745d1a21 (noble-new-builds)
-buildbot version: 61c01620afe343cf46448b7d9fd5876252b9a769
-Building with cache
-Starting to prepare the repo for build
-Repository URL changed since last build — re-cloning
-git clone --filter=blob:none https://hgit.services-prod.nsvcs.net/best-deals-today-us/bestdealstodayus.git
-Preparing Git Reference refs/heads/main
-Installing dependencies
-mise by @jdx – installing 1 tool
-mise ⇢ python@3.14.3  4ms · already installed
-mise ████████████████ 1/1 · installed 0 tools · 1 already installed in 6ms
-mise ~/.config/mise/config.toml tools: python@3.14.3
-mise by @jdx – installing 1 tool
-mise ⇢ ruby@3.4.13  19ms · already installed
-mise ████████████████ 1/1 · installed 0 tools · 1 already installed in 20ms
-mise ~/.config/mise/config.toml tools: ruby@3.4.13
-mise by @jdx – installing 1 tool
-mise ⇢ go@1.26.2  2ms · already installed
-mise ████████████████ 1/1 · installed 0 tools · 1 already installed in 3ms
-mise ~/.config/mise/config.toml tools: go@1.26.2
-v24.22.3 is already installed.
-Now using node v24.22.3 (npm v11.19.1)
-Enabling Node.js Corepack
-Successfully installed dependencies
-Detected 0 framework(s)
-Starting post processing
-Skipping form detection
-Post processing - header rules
-Post processing - redirect rules
-Post processing done
-Section completed: postprocessing
-No build steps found, continuing to publishing
-Starting to deploy site from '/'
-Calculating files to upload
-0 new file(s) to upload
-0 new function(s) to upload
-Section completed: deploying
-Section completed: building
-Uploading cache of size 86.9KB
-Section completed: cleanup
-Finished processing build request in 4.211s
-Site is live ✨
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Deals Today US - Top Amazon Daily Deals & Discounts</title>
+    <meta name="description" content="Discover the best daily deals, massive discounts, and top-rated Amazon products in the US. Save big with our exclusive hand-picked offers and coupon codes.">
+    <meta name="keywords" content="Amazon deals US, best discounts today, daily deals online, US shopping savings, coupon codes, best electronic deals, fashion sales">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Best Deals Today US - Top Amazon Daily Deals & Discounts">
+    <meta property="og:description" content="Discover the best daily deals, massive discounts, and top-rated Amazon products in the US. Save big with our exclusive offers!">
+    <meta property="og:url" content="https://bestdealstodayus.netlify.app">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #FF9900;
+            --primary-dark: #E88B00;
+            --secondary: #131921;
+            --accent: #232F3E;
+            --text-dark: #333333;
+            --text-light: #555555;
+            --bg-light: #F8F9FA;
+            --white: #FFFFFF;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            color: var(--white);
+            padding: 5rem 0 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #d1d5db;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .telegram-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            margin-bottom: 2rem;
+        }
+
+        .telegram-banner i {
+            color: #0088cc;
+            font-size: 1.4rem;
+            background: white;
+            border-radius: 50%;
+            padding: 4px;
+        }
+
+        .telegram-banner:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.03);
+        }
+
+        /* Products Grid Section */
+        .section-title {
+            text-align: center;
+            margin: 4rem 0 2rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto 5rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        .badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #e53e3e;
+            color: white;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 4px;
+            z-index: 10;
+        }
+
+        .card-img {
+            height: 220px;
+            background: #edf2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.05);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--secondary);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-text {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 1.2rem;
+            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.2rem;
+        }
+
+        .current-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #27ae60;
+        }
+
+        .old-price {
+            font-size: 1rem;
+            color: #95a5a6;
+            text-decoration: line-through;
+        }
+
+        .btn-deal {
+            background-color: var(--primary);
+            color: var(--secondary);
+            text-align: center;
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-deal:hover {
+            background-color: var(--primary-dark);
+            color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        footer p {
+            color: #a0aec0;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <a href="#" class="logo"><i class="fa-solid fa-bolt" style="color: #FF9900;"></i> Best Deals <span>Today US</span></a>
+            <a href="https://t.me/BestDealsTodayus" target="_blank" class="nav-cta">
+                <i class="fa-brands fa-telegram"></i> Join Telegram
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container" style="flex-direction: column;">
+            <a href="https://t.me/BestDealsTodayus" target="_blank" class="telegram-banner">
+                <i class="fa-brands fa-telegram"></i>
+                <span>Get Instant Deal Alerts on Telegram! Join 10k+ Shoppers</span>
+            </a>
+            <h1>Exclusive US Amazon Deals & <span>Massive Discounts</span></h1>
+            <p>We scour Amazon US daily to bring you hand-picked lightning deals, price drops, and exclusive coupon codes. Save time and money with Best Deals Today US.</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <main>
+        <div class="section-title">
+            <h2>Today's Top Featured Deals</h2>
+            <p>Limited-time offers hand-selected for US shoppers</p>
+        </div>
+
+        <div class="grid">
+            <!-- Product 1 -->
+            <div class="card">
+                <div class="badge">SAVE 40%</div>
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=60" alt="Wireless Headphones">
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Premium Active Noise Cancelling Wireless Headphones</h3>
+                    <p class="card-text">Experience studio-quality sound with 40h battery life, comfortable ergonomic design, and deep bass.</p>
+                    <div class="price-row">
+                        <span class="current-price">$49.99</span>
+                        <span class="old-price">$89.99</span>
+                    </div>
+                    <a href="https://t.me/BestDealsTodayus" target="_blank" class="btn-deal">
+                        <i class="fa-solid fa-cart-shopping"></i> Get This Deal on Amazon
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="card">
+                <div class="badge">BEST SELLER</div>
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=60" alt="Smartwatch">
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Fitness Smart Watch with Heart Rate & SpO2 Monitor</h3>
+                    <p class="card-text">Track your workouts, sleep patterns, and daily health metrics with this waterproof smart watch for iOS & Android.</p>
+                    <div class="price-row">
+                        <span class="current-price">$29.99</span>
+                        <span class="old-price">$59.99</span>
+                    </div>
+                    <a href="https://t.me/BestDealsTodayus" target="_blank" class="btn-deal">
+                        <i class="fa-solid fa-cart-shopping"></i> Get This Deal on Amazon
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="card">
+                <div class="badge">LIMITED OFFER</div>
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&auto=format&fit=crop&q=60" alt="Smart Watch Series">
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Ultra HD Touchscreen Smartwatch with Bluetooth Calls</h3>
+                    <p class="card-text">Make and receive calls directly from your wrist, view notifications, and enjoy 100+ sports modes.</p>
+                    <div class="price-row">
+                        <span class="current-price">$35.99</span>
+                        <span class="old-price">$79.99</span>
+                    </div>
+                    <a href="https://t.me/BestDealsTodayus" target="_blank" class="btn-deal">
+                        <i class="fa-solid fa-cart-shopping"></i> Get This Deal on Amazon
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container" style="flex-direction: column;">
+            <a href="#" class="logo" style="margin-bottom: 1rem;"><i class="fa-solid fa-bolt" style="color: #FF9900;"></i> Best Deals <span>Today US</span></a>
+            <p>&copy; 2026 Best Deals Today US. All rights reserved. As an Amazon Associate, we earn from qualifying purchases.</p>
+            <div class="social-links">
+                <a href="https://t.me/BestDealsTodayus" target="_blank"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
