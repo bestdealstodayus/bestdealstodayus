@@ -80,6 +80,27 @@
             color: var(--primary);
         }
 
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .home-btn {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.3s ease;
+        }
+
+        .home-btn:hover {
+            color: var(--primary);
+        }
+
         .telegram-btn {
             background-color: #0088cc;
             color: white;
@@ -313,6 +334,9 @@
             .cta-banner h2 {
                 font-size: 1.8rem;
             }
+            .nav-menu {
+                gap: 10px;
+            }
         }
     </style>
 </head>
@@ -321,9 +345,12 @@
     <header>
         <div class="container nav-container">
             <a href="#" class="logo">BestDeals<span>Today</span> US</a>
-            <a href="https://t.me/BestDealsTodayus" target="_blank" class="telegram-btn">
-                <i class="fab fa-telegram-plane"></i> Join Telegram Channel
-            </a>
+            <div class="nav-menu">
+                <a href="#" class="home-btn"><i class="fas fa-home"></i> Home</a>
+                <a href="https://t.me/BestDealsTodayus" target="_blank" class="telegram-btn">
+                    <i class="fab fa-telegram-plane"></i> Join Telegram
+                </a>
+            </div>
         </div>
     </header>
 
@@ -338,7 +365,7 @@
     </section>
 
     <main class="container">
-        <h2 class="section-title">⚡ Today's Top Featured Deals</h2>
+        <h2 class="section-title">🔥 Today's Top Featured Deals</h2>
         
         <div class="deals-grid">
             <!-- Deal 1 -->
@@ -425,4 +452,4 @@
     </footer>
 
 </body>
-</html>",File_Path:
+</html>
