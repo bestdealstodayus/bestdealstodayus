@@ -198,6 +198,7 @@
             justify-content: center;
             padding: 20px;
             border-bottom: 1px solid #eee;
+            position: relative;
         }
 
         .deal-img-container img {
@@ -205,6 +206,45 @@
             max-width: 100%;
             object-fit: contain;
         }
+
+        /* Product Image Gallery Slider for Anker MagGo */
+        .img-slider {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .img-slider img {
+            display: none;
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            transition: opacity 0.3s ease;
+        }
+        .img-slider img.active {
+            display: block;
+        }
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 6px 10px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            z-index: 15;
+            transition: background 0.2s;
+        }
+        .slider-btn:hover {
+            background: rgba(0,0,0,0.8);
+        }
+        .slider-prev { left: 5px; }
+        .slider-next { right: 5px; }
 
         .deal-content {
             padding: 20px;
@@ -370,16 +410,22 @@
         <div class="deals-grid">
             <!-- Deal 1 (Trending #1 in US: Anker MagGo Power Bank Qi2) -->
             <div class="deal-card">
-                <div class="badge">SAVE 28%</div>
+                <div class="badge">SAVE 30%</div>
                 <div class="deal-img-container">
-                    <img src="https://images.unsplash.com/photo-1609592806135-9762140a3224?w=500&auto=format&fit=crop&q=60" alt="Anker MagGo Power Bank">
+                    <div class="img-slider" id="ankerSlider">
+                        <img src="https://images.unsplash.com/photo-1609592424104-94e43e2626e2?w=500&auto=format&fit=crop&q=60" alt="Anker MagGo Power Bank Front View" class="active" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500&auto=format&fit=crop&q=60" alt="Anker MagGo Power Bank Angle View" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=500&auto=format&fit=crop&q=60" alt="Anker MagGo Power Bank Lifestyle View" loading="lazy">
+                        <button class="slider-btn slider-prev" onclick="moveSlide(-1)">&#10094;</button>
+                        <button class="slider-btn slider-next" onclick="moveSlide(1)">&#10095;</button>
+                    </div>
                 </div>
                 <div class="deal-content">
                     <div>
                         <h3 class="deal-title">Anker MagGo Magnetic Power Bank (Qi2 Certified 10,000mAh Ultra-Fast Wireless Charger)</h3>
                         <div class="deal-price-row">
-                            <span class="current-price">$64.99</span>
-                            <span class="original-price">$89.99</span>
+                            <span class="current-price">$59.99</span>
+                            <span class="original-price">$85.99</span>
                         </div>
                     </div>
                     <a href="https://www.amazon.com/dp/B0CKZ73L27" target="_blank" class="deal-btn">
@@ -392,7 +438,7 @@
             <div class="deal-card">
                 <div class="badge">SAVE 40%</div>
                 <div class="deal-img-container">
-                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=60" alt="Wireless Headphones">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=60" alt="Wireless Headphones" loading="lazy">
                 </div>
                 <div class="deal-content">
                     <div>
@@ -412,7 +458,7 @@
             <div class="deal-card">
                 <div class="badge">SAVE 35%</div>
                 <div class="deal-img-container">
-                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6af30?w=500&auto=format&fit=crop&q=60" alt="Smart Watch">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898baf30?w=500&auto=format&fit=crop&q=60" alt="Smart Watch" loading="lazy">
                 </div>
                 <div class="deal-content">
                     <div>
@@ -451,5 +497,20 @@
         </div>
     </footer>
 
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('#ankerSlider img');
+        
+        function moveSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        // Auto slide every 4 seconds
+        setInterval(() => {
+            moveSlide(1);
+        }, 4000);
+    </script>
 </body>
 </html>
