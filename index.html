@@ -207,45 +207,6 @@
             object-fit: contain;
         }
 
-        /* Product Image Gallery Slider */
-        .img-slider {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .img-slider img {
-            display: none;
-            max-height: 100%;
-            max-width: 100%;
-            object-fit: contain;
-            transition: opacity 0.3s ease;
-        }
-        .img-slider img.active {
-            display: block;
-        }
-        .slider-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0,0,0,0.5);
-            color: white;
-            border: none;
-            cursor: pointer;
-            padding: 6px 10px;
-            font-size: 0.8rem;
-            border-radius: 4px;
-            z-index: 15;
-            transition: background 0.2s;
-        }
-        .slider-btn:hover {
-            background: rgba(0,0,0,0.8);
-        }
-        .slider-prev { left: 5px; }
-        .slider-next { right: 5px; }
-
         .deal-content {
             padding: 20px;
             display: flex;
@@ -408,20 +369,15 @@
         <h2 class="section-title">🔥 Today's Top Featured Deals (Trending in US)</h2>
         
         <div class="deals-grid">
-            <!-- Deal 1 -->
+            <!-- Product 1 -->
             <div class="deal-card">
                 <div class="badge">SAVE 30%</div>
                 <div class="deal-img-container">
-                    <div class="img-slider" id="ankerSlider">
-                        <img src="https://images.unsplash.com/photo-1609592424104-94e43e2626e2?w=500&auto=format&fit=crop&q=60" alt="Anker MagGo Power Bank" class="active" loading="lazy">
-                        <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500&auto=format&fit=crop&q=60" alt="Anker MagGo Power Bank Angle" loading="lazy">
-                        <button class="slider-btn slider-prev" onclick="moveSlide(-1)">&#10094;</button>
-                        <button class="slider-btn slider-next" onclick="moveSlide(1)">&#10095;</button>
-                    </div>
+                    <img src="https://images.unsplash.com/photo-1609592424104-94e43e2626e2?w=500&auto=format&fit=crop&q=60" alt="Anker MagGo Power Bank" loading="lazy">
                 </div>
                 <div class="deal-content">
                     <div>
-                        <h3 class="deal-title">Anker MagGo Magnetic Power Bank (Qi2 Certified 10,000mAh)</h3>
+                        <h3 class="deal-title">Anker MagGo Magnetic Power Bank (Qi2 Certified)</h3>
                         <div class="deal-price-row">
                             <span class="current-price">$59.99</span>
                             <span class="original-price">$85.99</span>
@@ -433,47 +389,48 @@
                 </div>
             </div>
 
-            <!-- Deal 2 -->
+            <!-- Product 2 -->
             <div class="deal-card">
-                <div class="badge">SAVE 65%</div>
+                <div class="badge">NEW ARRIVAL</div>
                 <div class="deal-img-container">
-                    <img src="https://images.unsplash.com/photo-1559595500-e14b901dd174?w=500&auto=format&fit=crop&q=60" alt="Electric Toothbrush" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1546868871-704132a5d082?w=500&auto=format&fit=crop&q=60" alt="Premium Smart Watch" loading="lazy">
                 </div>
                 <div class="deal-content">
                     <div>
-                        <h3 class="deal-title">Sonic Electric Toothbrush with Smart LED Display & Travel Case</h3>
+                        <h3 class="deal-title">Premium Fitness Smart Watch - Heart Rate, Sleep Tracker, Waterproof</h3>
                         <div class="deal-price-row">
-                            <span class="current-price">$19.99</span>
-                            <span class="original-price">$59.99</span>
+                            <span class="current-price">$45.99</span>
+                            <span class="original-price">$79.99</span>
                         </div>
                     </div>
-                    <a href="https://www.aliexpress.com/item/1005005823491234.html" target="_blank" class="deal-btn" style="background-color: #ff4747; color: white;">
-                        <i class="fas fa-shopping-cart"></i> View Deal on AliExpress
+                    <a href="https://www.amazon.com/dp/B09XXX1234" target="_blank" class="deal-btn">
+                        <i class="fas fa-shopping-cart"></i> View Deal on Amazon
                     </a>
                 </div>
             </div>
 
-            <!-- New Product: Smart Video Doorbell -->
+            <!-- Product 3 -->
             <div class="deal-card">
-                <div class="badge">NEW DEAL</div>
+                <div class="badge">TOP PICK</div>
                 <div class="deal-img-container">
-                    <img src="https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?w=500&auto=format&fit=crop&q=60" alt="Smart Video Doorbell" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=60" alt="Noise Cancelling Headphones" loading="lazy">
                 </div>
                 <div class="deal-content">
                     <div>
-                        <h3 class="deal-title">Smart Wi-Fi Video Doorbell with 1080p HD Camera & Night Vision</h3>
+                        <h3 class="deal-title">Wireless Noise Cancelling Headphones - Premium Sound & Comfort</h3>
                         <div class="deal-price-row">
-                            <span class="current-price">$49.99</span>
-                            <span class="original-price">$89.99</span>
+                            <span class="current-price">$89.99</span>
+                            <span class="original-price">$149.99</span>
                         </div>
                     </div>
-                    <a href="https://www.amazon.com/dp/B09K8Y6P9P" target="_blank" class="deal-btn">
+                    <a href="#" target="_blank" class="deal-btn">
                         <i class="fas fa-shopping-cart"></i> View Deal on Amazon
                     </a>
                 </div>
             </div>
         </div>
 
+        <!-- Telegram CTA Banner -->
         <div class="cta-banner">
             <h2>Never Miss a Flash Deal Again!</h2>
             <p>Amazon price drops and lightning deals sell out in minutes. Join our official Telegram channel now to get instant alerts directly on your phone.</p>
@@ -494,16 +451,5 @@
             </div>
         </div>
     </footer>
-
-    <script>
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('#ankerSlider img');
-        function moveSlide(n) {
-            slides[currentSlide].classList.remove('active');
-            currentSlide = (currentSlide + n + slides.length) % slides.length;
-            slides[currentSlide].classList.add('active');
-        }
-        setInterval(() => moveSlide(1), 4000);
-    </script>
 </body>
 </html>
